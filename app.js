@@ -21,7 +21,7 @@ const listingRouter=require("./routes/listing.js");
 const reviewRouter=require("./routes/review.js");
 const userRouter=require("./routes/user.js");
 
-const MONGO_URL="mongodb://127.0.0.1:27017/wanderlust";
+const MONGO_URL="mongodb+srv://sharayupatakure_db_user:IF7xLQlUnec3VQn0@cluster0.8lor5ih.mongodb.net/?appName=Cluster0";
 
 main()
     .then(()=>{
