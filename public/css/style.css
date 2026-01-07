@@ -1,0 +1,240 @@
+body{
+   font-family: "Plus Jakarta Sans", sans-serif !important;
+   display: flex;
+   flex-direction: column;
+   min-height: 100vh;
+}
+
+.container{
+    flex: 1;
+}
+
+.navbar{
+    height: 5rem;
+    background-color: white;
+}
+
+.fa-compass{
+    color: #fe424d;
+    font-size: 2rem;
+}
+
+.nav-link{
+    color: #222222 !important;
+}
+
+/* footer */
+.f-info-links a{
+    text-decoration: none;
+    color: #222222;
+}
+.f-info-links a:hover{
+    text-decoration: underline;
+}
+
+.f-info-links,.f-info-socials,.f-info-brand{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.f-info-socials i{
+    margin-right: 1rem;
+    font-size: 1.2rem;
+}
+
+
+.f-info{
+    text-align: center;
+    height: 8rem;
+    background-color: #ebebeb;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items:space-evenly;
+}
+
+/* cards */
+.listing-card{
+    border: none !important;
+    margin-bottom: 2rem;
+}
+
+.card-img-top{
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+.card-body{
+    padding: 0 !important;
+}
+
+.card-text p{
+    font-weight: 400 !important;
+
+}
+
+.listing-link{
+    text-decoration: none !important;
+    color: #222222 !important;
+}
+
+.card-img-overlay{
+    opacity: 0.2;
+}
+
+.card-img-overlay:hover{
+    opacity: 0.2;
+    background-color: white;
+}
+
+/* new page */
+.add-btn{
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+/* Edit page */
+.edit-btn{
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+/* show page */
+.show-img{
+    height: 30vh;
+}
+
+.btns{
+    display: flex ;
+}
+
+.show-card{
+    padding-left: 0;
+    padding-right: 0;
+}
+
+
+ 
+
+/* Responsive helpers for listings and filters */
+.listing-img{
+    height: 20rem;
+    width: 100% !important;
+    object-fit: cover !important;
+    border-radius: 1rem !important;
+}
+
+#filters{
+    gap: 0.5rem;
+    padding: 0.5rem 0.25rem;
+}
+.filter{
+    margin-top: 1rem;
+}
+.tax-toggle{
+    /* keep the toggle inline with filters on wide screens */
+    flex-wrap: nowrap;
+}
+
+@media (max-width: 1200px){
+    .listing-img{ height: 18rem; }
+}
+
+@media (max-width: 992px){
+    /* allow horizontal scrolling for the filter bar on tablets */
+    #filters{ flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 0.5rem; }
+    .filter{ margin-right: 1rem; }
+    .tax-toggle{ margin-left: 0.5rem; padding: 0.5rem; }
+    .listing-img{ height: 16rem; }
+}
+
+@media (max-width: 768px){
+    /* stack or reflow elements on small screens */
+    #filters{ flex-wrap: nowrap; align-items: center; }
+    .tax-toggle{ order: 2; margin-left: 0; }
+    .listing-img{ height: 14rem; }
+    .card{ min-width: 18rem; }
+}
+
+@media (max-width: 576px){
+    .listing-img{ height: 12rem; }
+    #filters{ padding-left: 0.5rem; }
+    .filter p{ font-size: 0.75rem; }
+    .tax-toggle{ padding: 0.4rem 0.6rem; gap: 0.5rem; }
+}
+
+/* Responsive navbar fallback (works without Bootstrap JS) */
+@media (max-width: 992px){
+    .navbar-collapse{
+        display: none;
+    }
+    .navbar-collapse.show{
+        display: block;
+        width: 100%;
+        background: white;
+        padding: 0.75rem 1rem;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    .navbar-nav{
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .navbar-nav .nav-link{ padding: 0.4rem 0; }
+    .navbar-nav.ms-auto .form-inline{ display: flex; flex-direction: column; gap: 0.5rem; }
+    .search-inp{ width: 100%; }
+    .navbar-toggler{ border: none; background: transparent; padding: 0.5rem; }
+    .navbar-toggler .navbar-toggler-icon{
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: #222;
+        position: relative;
+    }
+    .navbar-toggler .navbar-toggler-icon::before,
+    .navbar-toggler .navbar-toggler-icon::after{
+        content: '';
+        position: absolute;
+        left: 0;
+        width: 22px;
+        height: 2px;
+        background: #222;
+    }
+    .navbar-toggler .navbar-toggler-icon::before{ top: -7px; }
+    .navbar-toggler .navbar-toggler-icon::after{ top: 7px; }
+}
+
+@media (min-width: 993px){
+    /* ensure collapse is visible on larger screens */
+    .navbar-collapse{ display: flex !important; }
+}
+
+/* Navbar visibility & search adjustments to avoid scrollbar hiding items */
+.navbar{
+    z-index: 1100;
+}
+/* keep nav items on one line and prevent them from being pushed out by scrollbars */
+.navbar .nav-link{
+    white-space: nowrap;
+}
+/* reduce large horizontal padding on the search input for wide screens to avoid overflow */
+.navbar .search-inp{
+    padding: 0.5rem 1rem !important;
+    max-width: 28rem;
+}
+/* ensure collapse area doesn't create horizontal overflow */
+.navbar-collapse{
+    overflow: visible;
+}
+
+/* prevent page-level horizontal scroll caused by long filter bar */
+#filters{
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+

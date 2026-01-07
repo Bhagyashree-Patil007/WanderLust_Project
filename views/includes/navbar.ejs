@@ -1,0 +1,72 @@
+<style>
+  .search-btn{
+    background-color: #fe424d;
+    color: white;
+    border-radius: 25px;
+    padding: 0 1rem 0 1rem;
+  }
+  .search-btn:hover{
+    background-color: #fe424d;
+    color: white;
+  }
+  .search-btn i{
+    margin-right: 0.5rem;
+    display: inline;
+  }
+
+  .search-inp{
+    border-radius: 25px;
+    padding: 0.5rem 3rem 0.5rem 3rem;
+    font-size: 1rem;
+  }
+</style>
+
+<nav class="navbar navbar-expand-md navbar-light bg-body-light border-bottom sticky-top">
+  <a class="navbar-brand" href="/listings"><i class="fa fa-compass" aria-hidden="true"></i></a>
+  <button id="navToggle" class="navbar-toggler" type="button" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon" aria-hidden="true"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+    <div class="navbar-nav">
+      <a class="nav-item nav-link" href="/listings">Explore</a>
+    </div>
+
+    <div class="navbar-nav ms-auto">
+        <form class="form-inline">
+        <input class="form-control mr-sm-2 search-inp" type="search" placeholder="Search destinations" >
+        <button class="btn search-btn" type="submit"><i class="fas fa-search"></i>Search</button>
+        </form>
+    </div>
+
+    <div class="navbar-nav ml-auto">
+       <a class="nav-item nav-link" href="/listings/new">Airbnb your home</a>
+      <% if(!currUser){ %>
+      <a class="nav-item nav-link " href="/signup"><b>sign up</b> </a>
+      <a class="nav-item nav-link" href="/login"><b>log in</b></a>
+      <% }  %>
+      <% if(currUser){ %>
+      <a class="nav-item nav-link" href="/logout"><b>log out</b></a>
+      <% } %>
+    </div>
+
+  </div>
+</nav>
+<script>
+  (function(){
+    const btn = document.getElementById('navToggle');
+    const menu = document.getElementById('navbarNavAltMarkup');
+    if(btn && menu){
+      btn.addEventListener('click', function(){
+        const isOpen = menu.classList.toggle('show');
+        btn.setAttribute('aria-expanded', isOpen);
+      });
+      // close menu when clicking outside (mobile)
+      document.addEventListener('click', function(e){
+        if(!menu.contains(e.target) && !btn.contains(e.target) && menu.classList.contains('show')){
+          menu.classList.remove('show');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  })();
+</script>
